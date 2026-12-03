@@ -498,7 +498,8 @@ files rather than replacing them.
 
 `advisor-agents.md` is the entry point for shared document interpretation,
 navigation, and selective reading, for the rule that decisions rest on data,
-and for the advisor's rules on the work separately installed skills perform. Its introduction explains the relationship
+for the rule on line form, and for the advisor's rules on the work separately
+installed skills perform. Its introduction explains the relationship
 between the advisor files and catalogs and what the file itself covers. Its
 sections are:
 
@@ -524,6 +525,14 @@ sections are:
 - **Reading guidance:** finding documents by subject through the folders,
   placing them through the common rules, following decision dependencies,
   finding sources, and citing supporting evidence.
+- **One sentence per line:** the rule on line form: Markdown written in the
+  project holds one sentence per line, in lines within 500 characters, so that
+  a search returns the sentence it matched rather than a whole paragraph or
+  nothing at all. A table row or a sentence that cannot be shortened may stay
+  longer; material copied from elsewhere and a document already wrapped at a
+  fixed width keep their form. The root states the rule because every session
+  writes Markdown, as
+  [ADR-0052](../adr/0052-one-sentence-per-line.md) records.
 
 An agent may open a known relevant artifact directly. To find what the project
 decided on a subject, it searches inside the folders that hold it, authority
@@ -595,7 +604,8 @@ for the work separately installed skills perform, is:
 
 - `advisor-agents.md` owns shared interpretation, navigation, and selective
   reading, the rule that decisions rest on data
-  ([ADR-0049](../adr/0049-decisions-rest-on-data.md)), and the advisor's rules
+  ([ADR-0049](../adr/0049-decisions-rest-on-data.md)), the rule on line form
+  ([ADR-0052](../adr/0052-one-sentence-per-line.md)), and the advisor's rules
   for grill-with-docs sessions, ticket
   breakdowns and implementation, handoffs, and deferred work, including when
   deferred work is

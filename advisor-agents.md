@@ -176,11 +176,12 @@ repository: <https://github.com/SebastianoTomasi/delivery-process-advisor>.
 
 ## One sentence per line
 
-Write each sentence of the Markdown you write on a line of its own, and keep
-every line within 500 characters. A search returns whole lines: a longer line
-floods the result with its whole paragraph, and some hosts' search tools leave
-it out altogether, so its text cannot be found the way the reading guidance
-finds it. A sentence that would run longer breaks after a semicolon or a
-colon. A table row, or a sentence that cannot be shortened without spoiling
-it, may stay longer. Material copied from elsewhere keeps its form, and a
-document already wrapped at a fixed width keeps its wrapping.
+In the Markdown files you write, put each sentence on a line of its own and
+keep every line within 500 characters. A search returns whole lines: a
+paragraph on one line floods the result, and some hosts' search tools leave a
+line over the limit out altogether, so its text cannot be found the way the
+reading guidance finds it. A sentence over the limit breaks after a semicolon
+or a colon. A table row, or a sentence that cannot be shortened without
+spoiling it, may stay longer. Lines already written stay as they are until you
+rewrite them, material copied from elsewhere keeps its form, and text you add
+to a document wrapped at a fixed width keeps to that width.

@@ -525,14 +525,14 @@ sections are:
 - **Reading guidance:** finding documents by subject through the folders,
   placing them through the common rules, following decision dependencies,
   finding sources, and citing supporting evidence.
-- **One sentence per line:** the rule on line form: Markdown written in the
-  project holds one sentence per line, in lines within 500 characters, so that
-  a search returns the sentence it matched rather than a whole paragraph or
-  nothing at all. A table row or a sentence that cannot be shortened may stay
-  longer; material copied from elsewhere and a document already wrapped at a
-  fixed width keep their form. The root states the rule because every session
-  writes Markdown, as
-  [ADR-0052](../adr/0052-one-sentence-per-line.md) records.
+- **One sentence per line:** the rule on line form: Markdown files written in
+  the project hold one sentence per line, in lines within 500 characters, so
+  that a search returns the sentence it matched rather than a whole paragraph
+  or nothing at all. A table row or a sentence that cannot be shortened may
+  stay longer; lines already written stay until a session rewrites them, and
+  material copied from elsewhere and a document wrapped at a fixed width keep
+  their form. The root states the rule because every session writes Markdown,
+  as [ADR-0052](../adr/0052-one-sentence-per-line.md) records.
 
 An agent may open a known relevant artifact directly. To find what the project
 decided on a subject, it searches inside the folders that hold it, authority

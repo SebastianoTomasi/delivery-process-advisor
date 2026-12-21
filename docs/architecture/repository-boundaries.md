@@ -56,10 +56,12 @@ the payload and does not live under `src/`. It remains versioned beside the
 assets it copies, is distributed as a plugin rather than delivered into a
 target, and runs against the root selected by the initialization contract.
 
-This repository is that plugin. The manifest sits in `.claude-plugin/`, the
-helper in `bin/`, its command in `commands/`, and the payload is the `src/`
-tree beside them, so the thing installed and the thing shipped are one artifact
-and cannot disagree about a release. The arrangement holds only
+This repository is that plugin.
+Claude Code uses `.claude-plugin/` and `commands/init.md`.
+Codex uses `.agents/plugins/marketplace.json`, `.codex-plugin/plugin.json`
+and an explicit initialization skill under `codex-skills/`.
+Both entry points invoke the same helper in `bin/` with the same `src/` tree.
+The arrangement holds only
 because no payload asset sits where the host looks: the payload's skills are at
 `src/skills/`, not the plugin's own `skills/`, and its seed instruction file is at
 `src/instructions/`, not the root. That is the same rule as the

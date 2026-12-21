@@ -26,6 +26,7 @@ reports the plugin as already up to date and the installed copy stays as it
 was. Before each push, raise the patch version there (for example `0.2.0` →
 `0.2.1`), unless the pushed commits already raise the version, as a release
 does.
+Mirror that version in `.codex-plugin/plugin.json` in the same commit.
 
 After pushing, update the Claude Code plugin installed on this machine, so that
 `/delivery-process-advisor:init` delivers what was pushed:

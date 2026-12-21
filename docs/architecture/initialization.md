@@ -193,8 +193,12 @@ The helper is one script with no dependencies beyond its runtime, in `bin/`,
 invoked through a plugin command. It is small enough to be read in full, which
 is what the claim that it can be verified directly rests on.
 
-The release named in the delivery report is the plugin manifest's version.
-There is one version source, already required by the plugin format. It names
+The release named in the delivery report comes from `.claude-plugin/plugin.json`.
+The Codex manifest mirrors that version for installation and cache selection.
+Both commands run the same helper from the target working directory.
+Codex resolves the bundled helper relative to its installed initialization
+skill, independently of the working directory.
+The version names
 the release being delivered, without adding metadata to the asset content.
 
 Only `init` exists. `import` waits for the first template, because there is

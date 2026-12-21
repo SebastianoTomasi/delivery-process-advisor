@@ -20,6 +20,11 @@ Ask it things like:
 
 ### 1. Install the plugin
 
+Choose the host you use to initialize projects.
+Either host delivers the same files for both.
+
+**Claude Code**
+
 ```sh
 claude plugin marketplace add SebastianoTomasi/delivery-process-advisor
 claude plugin install delivery-process-advisor@delivery-process-advisor
@@ -29,7 +34,22 @@ From a local checkout, use `claude plugin marketplace add .` instead. Inside a
 Claude Code terminal session the same steps are `/plugin marketplace add` and
 `/plugin install`; the IDE extension has no `/plugin`, so use the shell there.
 
-This only installs the initialization command. It changes no project yet.
+**Codex**
+
+```sh
+codex plugin marketplace add SebastianoTomasi/delivery-process-advisor
+codex plugin add delivery-process-advisor@delivery-process-advisor
+```
+
+Start a new session after installation.
+For local testing register a clean distribution directory with
+`codex plugin marketplace add <directory>` instead.
+The source is the repository root, so the host can copy the entire directory
+into its cache, including untracked files.
+Use a clean export without credentials or Git metadata.
+
+Installation only adds the initialization command.
+It changes no project yet.
 
 ### 2. Install Matt Pocock's skills
 
@@ -55,7 +75,15 @@ work. Without these skills, the steps that need them cannot run.
 
 ### 3. Initialize your project
 
-In a Claude Code session opened in the project:
+Open the project in your host, with Node.js available on PATH.
+
+In Codex, explicitly invoke the plugin skill:
+
+```text
+$delivery-process-advisor:advisor-init
+```
+
+In Claude Code:
 
 ```text
 /delivery-process-advisor:init
@@ -135,6 +163,8 @@ This repository is both the advisor's source and a project guided by it.
 | `src/target/`, `src/skills/`, `src/instructions/` | The payload delivered into projects |
 | `bin/init.mjs` | The delivery helper, the only code that changes a target |
 | `commands/init.md` | The Claude Code `/init` command |
+| `codex-skills/advisor-init/` | The explicit Codex initialization skill |
+| `.agents/plugins/marketplace.json`, `.codex-plugin/plugin.json` | Codex marketplace and plugin manifests |
 | `test/` | Installer tests, including fault injection |
 | `docs/`, `GLOSSARY.md` | This product's own decisions |
 
@@ -149,11 +179,12 @@ node bin/init.mjs --target <a-throwaway-repo>
 Run the tests (Windows must allow symlink creation):
 
 ```sh
-node --test test/init.test.mjs
+node --test test/init.test.mjs test/codex-plugin.test.mjs
 ```
 
 An installed plugin is a snapshot. To publish a change, raise `version` in
-`.claude-plugin/plugin.json`, push, then update:
+`.claude-plugin/plugin.json` and mirror it in `.codex-plugin/plugin.json`,
+push, then update:
 
 ```sh
 claude plugin marketplace update delivery-process-advisor

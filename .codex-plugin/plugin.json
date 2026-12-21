@@ -1,0 +1,12 @@
+{
+  "name": "delivery-process-advisor",
+  "version": "0.5.9",
+  "description": "Initialize a project with the Delivery Process Advisor for Claude Code and Codex.",
+  "license": "MIT",
+  "skills": "./codex-skills/",
+  "interface": {
+    "displayName": "Delivery Process Advisor",
+    "shortDescription": "Initialize project guidance and decision catalogs.",
+    "category": "Productivity"
+  }
+}
